@@ -1,26 +1,230 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6f8fc;
+  --foreground: #0a1330;
+  --color-page: #f6f8fc;
+  --color-surface: #edf2fb;
+  --color-ink: #0a1330;
+  --color-muted: #5f6983;
+  --color-border: rgba(99, 115, 154, 0.18);
+  --color-accent: #4a43f2;
+  --color-accent-strong: #3f39da;
+  --color-accent-soft: #7a70ff;
+  --color-soft: #eef0ff;
+  --shadow-card: 0 24px 80px rgba(15, 23, 42, 0.08);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-space-grotesk);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(circle at top left, rgba(74, 67, 242, 0.08), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(7, 24, 71, 0.08), transparent 22%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(246, 248, 252, 0.92)),
+    var(--color-page);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-manrope), sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+.page-shell {
+  position: relative;
+  min-height: 100vh;
+  animation: pageFade 0.6s ease;
+}
+
+.page-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(91, 81, 255, 0.08), transparent 20%),
+    radial-gradient(circle at 92% 18%, rgba(22, 36, 77, 0.08), transparent 18%);
+  z-index: 0;
+}
+
+.page-shell > * {
+  position: relative;
+  z-index: 1;
+}
+
+.section-padding {
+  padding-block: clamp(4.25rem, 7vw, 7rem);
+}
+
+.hero-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 36px;
+  background:
+    radial-gradient(circle at top right, rgba(122, 112, 255, 0.38), transparent 18%),
+    radial-gradient(circle at left center, rgba(255, 255, 255, 0.08), transparent 20%),
+    linear-gradient(135deg, #071747 0%, #0b1e5d 50%, #16193d 100%);
+  box-shadow: 0 40px 100px rgba(8, 12, 29, 0.24);
+}
+
+.hero-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 70px 70px;
+  mask-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.65), transparent 82%);
+  pointer-events: none;
+}
+
+.glass-card {
+  border: 1px solid var(--color-border);
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(16px);
+}
+
+.glass-dark-card {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 34px;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 24px 80px rgba(2, 6, 23, 0.18);
+  backdrop-filter: blur(20px);
+}
+
+.nav-blur {
+  background: rgba(8, 23, 71, 0.74);
+  backdrop-filter: blur(22px);
+}
+
+.section-divider {
+  position: relative;
+}
+
+.section-divider::before {
+  content: "";
+  position: absolute;
+  inset-inline: min(4rem, 6vw);
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(99, 115, 154, 0.18), transparent);
+}
+
+.input-field,
+.dark-input-field {
+  width: 100%;
+  border-radius: 18px;
+  border: 1px solid var(--color-border);
+  padding: 0.95rem 1rem;
+  font: inherit;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.input-field {
+  background: white;
+  color: var(--color-ink);
+}
+
+.dark-input-field {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+}
+
+.input-field::placeholder,
+.dark-input-field::placeholder {
+  color: rgba(95, 105, 131, 0.9);
+}
+
+.dark-input-field::placeholder {
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.input-field:focus,
+.dark-input-field:focus {
+  outline: none;
+  border-color: rgba(74, 67, 242, 0.42);
+  box-shadow: 0 0 0 4px rgba(74, 67, 242, 0.12);
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #4a43f2, #2f57ff);
+  color: white;
+  padding: 0.9rem 1.45rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+  box-shadow: 0 20px 60px rgba(79, 70, 229, 0.24);
+}
+
+.primary-button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #433ce1, #2750f8);
+  box-shadow: 0 24px 72px rgba(79, 70, 229, 0.32);
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes aboutMarquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.about-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: aboutMarquee 30s linear infinite;
+}
+
+@media (max-width: 640px) {
+  .hero-panel,
+  .glass-card,
+  .glass-dark-card {
+    border-radius: 28px;
+  }
 }

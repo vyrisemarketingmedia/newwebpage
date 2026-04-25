@@ -4,6 +4,7 @@ import {
   BadgeCheck,
   BriefcaseBusiness,
   Compass,
+  Cpu,
   Film,
   GalleryVerticalEnd,
   Gauge,
@@ -12,7 +13,6 @@ import {
   PenSquare,
   Sparkles,
   Users,
-  Cpu,
 } from "lucide-react";
 
 import { PageHero } from "@/components/marketing/page-hero";
@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: ServicePageProps) {
   if (!service) {
     return buildMetadata({
       title: "Service",
-      description: "VYRISE service page",
+      description: "Aureliya service page",
       path: "/services",
     });
   }
@@ -73,6 +73,10 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   }
 
   const Icon = iconMap[service.slug as keyof typeof iconMap] ?? Layers3;
+  const videoCoverSrc =
+    service.slug === "brand-growth-strategy"
+      ? "/content/service-brand-growth-strategy-video-cover.png"
+      : service.image;
 
   return (
     <>
@@ -113,7 +117,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             <div className="glass-card p-8 sm:p-10">
               <SectionHeading
                 eyebrow="Overview"
-                title="A richer service page helps VYRISE sell the work with more clarity."
+                title="A richer service page helps Aureliya sell the work with more clarity."
                 description={service.excerpt}
               />
 
@@ -295,14 +299,26 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                     Replace later
                   </span>
                 </div>
-                <div className="mt-5 flex h-[260px] items-center justify-center rounded-[26px] border border-white/[0.1] bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02))]">
-                  <div className="flex max-w-xs flex-col items-center gap-4 text-center">
-                    <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-white/[0.12] text-xl">
-                      ▶
-                    </span>
-                    <p className="text-sm leading-7 text-white/[0.72]">
-                      Embed a reel, campaign cut, podcast preview, or production film here for this service.
-                    </p>
+                <div className="mt-5 overflow-hidden rounded-[26px] border border-white/[0.1]">
+                  <div className="relative h-[260px]">
+                    <Image
+                      src={videoCoverSrc}
+                      alt={`${service.shortLabel} video cover`}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,23,71,0.08),rgba(8,23,71,0.6))]" />
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="flex max-w-xs flex-col items-center gap-4 text-center">
+                        <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-white/[0.12] text-xl">
+                          ▶
+                        </span>
+                        <p className="text-sm leading-7 text-white/[0.78]">
+                          Embed a reel, campaign cut, podcast preview, or production film here for this service.
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 </div>
 

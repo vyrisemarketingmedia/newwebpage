@@ -27,7 +27,7 @@ import { buildMetadata } from "@/lib/metadata";
 export const metadata = buildMetadata({
   title: "About",
   description:
-    "Learn how VYRISE Creative Marketing Media combines clarity, creativity, and execution to help brands grow with purpose.",
+    "Learn how Aureliya Marketing Media combines clarity, creativity, and execution to help brands grow with purpose.",
   path: "/about",
 });
 
@@ -56,7 +56,7 @@ const aboutSignals = [
   {
     label: "Collaboration network",
     value: "07+",
-    note: "Recognizable collaboration names already reflected in the VYRISE portfolio and deck.",
+    note: "Recognizable collaboration names already reflected in the Aureliya portfolio and deck.",
   },
   {
     label: "Core capabilities",
@@ -75,7 +75,7 @@ const showcaseRows = [
     eyebrow: "Brand systems",
     title: "Built for brands that need stronger positioning, cleaner identity, and more confidence.",
     description:
-      "VYRISE was created to remove the disconnect between strategic thinking and actual delivery. Instead of splitting direction, design, campaigns, and digital execution across different vendors, the company brings them together into one more coordinated system.",
+      "Aureliya was created to remove the disconnect between strategic thinking and actual delivery. Instead of splitting direction, design, campaigns, and digital execution across different vendors, the company brings them together into one more coordinated system.",
     image: "/content/about-brand-systems.png",
     imageAlt: "Premium branding collateral and stationery displayed on a dark surface.",
     points: [
@@ -88,7 +88,7 @@ const showcaseRows = [
     eyebrow: "Creative operations",
     title: "A modern growth partner across content, media, and digital execution.",
     description:
-      "From creative reviews and campaign planning to production, websites, funnels, content writing, and performance-led systems, VYRISE helps businesses move faster without lowering quality or fragmenting communication.",
+      "From creative reviews and campaign planning to production, websites, funnels, content writing, and performance-led systems, Aureliya helps businesses move faster without lowering quality or fragmenting communication.",
     image: "/content/about-team-creative-review.png",
     imageAlt: "Premium creative team reviewing campaign and digital assets together.",
     points: [
@@ -103,9 +103,9 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About VYRISE"
+        eyebrow="About Aureliya"
         title="Where strategy, media, and brand execution move in one direction."
-        description="VYRISE Creative Marketing Media exists for businesses that want sharper positioning, cleaner execution, and a more premium presence across campaigns, content, and digital experiences."
+        description="Aureliya Marketing Media exists for businesses that want sharper positioning, cleaner execution, and a more premium presence across campaigns, content, and digital experiences."
       />
 
       <section className="section-padding">
@@ -115,7 +115,7 @@ export default function AboutPage() {
               <SectionHeading
                 eyebrow="Our story"
                 title="Built to create business momentum, not just online activity."
-                description="The core VYRISE story is simple: too many brands were getting content, strategy, and campaigns in fragments. This page reframes that into a stronger brand narrative around clarity, consistency, and integrated execution."
+                description="The core Aureliya story is simple: too many brands were getting content, strategy, and campaigns in fragments. This page reframes that into a stronger brand narrative around clarity, consistency, and integrated execution."
               />
 
               <div className="mt-7 grid gap-4 sm:grid-cols-3">
@@ -140,7 +140,7 @@ export default function AboutPage() {
               </div>
 
               <div className="mt-7 flex flex-wrap gap-3">
-                <ButtonLink href="/contact">Work with VYRISE</ButtonLink>
+                <ButtonLink href="/contact">Work with Aureliya</ButtonLink>
                 <ButtonLink href="/portfolio" variant="ghost">
                   View portfolio
                 </ButtonLink>
@@ -153,7 +153,7 @@ export default function AboutPage() {
               <div className="relative min-h-[470px] overflow-hidden rounded-[34px] border border-[var(--color-border)] bg-white shadow-[0_28px_90px_rgba(15,23,42,0.1)]">
                 <Image
                   src="/content/about-hero-brand-story.png"
-                  alt="Premium brand story image for VYRISE"
+                  alt="Premium brand story image for Aureliya"
                   fill
                   sizes="(max-width: 1024px) 100vw, 38vw"
                   className="object-cover"
@@ -174,7 +174,7 @@ export default function AboutPage() {
                     Become the growth partner brands trust for clarity, creativity, and scale.
                   </h3>
                   <p className="mt-4 text-sm leading-7 text-white/70">
-                    VYRISE aims to build stronger brand systems across strategy, production, campaigns, and digital delivery.
+                    Aureliya aims to build stronger brand systems across strategy, production, campaigns, and digital delivery.
                   </p>
                 </article>
 
@@ -334,7 +334,7 @@ export default function AboutPage() {
             <div className="glass-card p-8 sm:p-10">
               <SectionHeading
                 eyebrow="Operating principles"
-                title="The values behind how VYRISE builds trust, content, and growth systems."
+                title="The values behind how Aureliya builds trust, content, and growth systems."
                 description="This part of the page should feel cleaner and more direct than before: better alignment, tighter spacing, and principles that are easier to scan and understand."
               />
 
@@ -366,7 +366,7 @@ export default function AboutPage() {
               <SectionHeading
                 eyebrow="Brand fit"
                 title="Built for ambitious teams that want one sharper partner."
-                description="VYRISE is best suited to teams that want stronger strategic alignment, premium execution, and less fragmentation between brand, content, campaigns, and digital delivery."
+                description="Aureliya is best suited to teams that want stronger strategic alignment, premium execution, and less fragmentation between brand, content, campaigns, and digital delivery."
               />
 
               <div className="mt-8 flex flex-wrap gap-3">

@@ -1,6 +1,6 @@
-# VYRISE Premium Business Website
+# Aureliya Premium Business Website
 
-Premium, conversion-focused marketing website for VYRISE built with Next.js App Router, Tailwind CSS v4, and Supabase-ready lead capture.
+Premium, conversion-focused marketing website for Aureliya built with Next.js App Router, Tailwind CSS v4, and Supabase-ready lead capture.
 
 ## Existing Site Audit
 
@@ -14,7 +14,7 @@ Premium, conversion-focused marketing website for VYRISE built with Next.js App 
 ### Current homepage/content structure
 
 - Basic navbar with `Home`, `About`, `Services`, and `Contact`
-- Hero with the VYRISE brand line and a single contact CTA
+- Hero with the Aureliya brand line and a single contact CTA
 - About section with generic agency copy
 - Six service blocks:
   - Video Production

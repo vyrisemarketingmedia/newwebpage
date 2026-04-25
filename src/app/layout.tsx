@@ -22,8 +22,8 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "VYRISE | Creative Marketing Media",
-    template: "%s | VYRISE",
+    default: "Aureliya | Marketing Media",
+    template: "%s | Aureliya",
   },
   description: siteConfig.description,
 };

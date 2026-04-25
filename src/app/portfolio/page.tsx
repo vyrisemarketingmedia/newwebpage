@@ -5,11 +5,12 @@ import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { collaborations, portfolioProjects } from "@/data/site";
 import { buildMetadata } from "@/lib/metadata";
+import Image from "next/image";
 
 export const metadata = buildMetadata({
   title: "Portfolio",
   description:
-    "Explore VYRISE collaborations, featured work categories, and portfolio-ready project highlights.",
+    "Explore Aureliya collaborations, featured work categories, and portfolio-ready project highlights.",
   path: "/portfolio",
 });
 
@@ -58,7 +59,16 @@ export default function PortfolioPage() {
             {portfolioProjects.map((project, index) => (
               <Reveal key={project.name}>
                 <article className="glass-card overflow-hidden p-0">
-                  <div className="h-52 bg-[linear-gradient(135deg,#071747,#4a43f2)]" />
+                  <div className="relative h-52 overflow-hidden">
+                    <Image
+                      src={project.image}
+                      alt={project.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,16,34,0.08),rgba(9,16,34,0.42))]" />
+                  </div>
                   <div className="p-7">
                     <div className="flex items-center justify-between gap-3">
                       <h2 className="text-xl font-semibold text-[var(--color-ink)]">

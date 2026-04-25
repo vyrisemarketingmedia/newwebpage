@@ -93,7 +93,7 @@ export function ContactForm({
           <input
             name="subject"
             className="input-field"
-            placeholder="How can VYRISE help?"
+            placeholder="How can Aureliya help?"
           />
         </label>
         <label className="grid gap-2 text-sm font-medium text-[var(--color-ink)]">

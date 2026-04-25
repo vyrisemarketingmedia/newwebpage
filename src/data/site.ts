@@ -1,12 +1,12 @@
 export const siteConfig = {
-  name: "VYRISE",
-  legalName: "VYRISE Creative Marketing Media",
+  name: "Aureliya",
+  legalName: "Aureliya Marketing Media",
   tagline: "Where Creativity Meets Strategy — and Brands Rise",
   description:
-    "VYRISE Creative Marketing Media helps brands build, scale, and dominate through strategy, content, video production, influencer marketing, performance campaigns, and digital experiences.",
-  url: "https://vyrise.com",
-  ogImage: "/brand/logo-wordmark-dark.png",
-  email: "Info.vyrise118@gmail.com",
+    "Aureliya Marketing Media helps brands grow through strategy, content, video production, influencer marketing, branding, performance campaigns, and premium digital experiences.",
+  url: "https://aureliyamarketing.com",
+  ogImage: "/content/Aureliya Logo with bg.jpeg",
+  email: "founder@aureliyamarketing.com",
   phone: "+91 99866 75508",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "+91 99866 75508",
   location: "Based in Bangalore",
@@ -31,7 +31,7 @@ export const socialPlatforms = [
   { label: "LinkedIn", href: siteConfig.socialLinks.linkedin },
 ].filter((platform) => platform.href && platform.href !== "#");
 
-export function buildWhatsAppHref(message = "Hello VYRISE, I would like to discuss a project.") {
+export function buildWhatsAppHref(message = "Hello Aureliya, I would like to discuss a project.") {
   const digits = siteConfig.whatsappNumber.replace(/\D/g, "");
   const text = encodeURIComponent(message);
   return digits ? `https://wa.me/${digits}?text=${text}` : "/contact";
@@ -52,7 +52,7 @@ export const heroSlides = [
     eyebrow: "Strategy + Creativity + Execution",
     title: "One integrated team for brand growth, paid media, and standout content.",
     description:
-      "From growth strategy to ad creatives, podcast production, company branding, and funnel building, VYRISE handles the full system.",
+      "From growth strategy to ad creatives, podcast production, company branding, and funnel building, Aureliya handles the full system.",
     ctaPrimary: "Explore Services",
     ctaSecondary: "View Portfolio",
   },
@@ -77,7 +77,7 @@ export const credibilityPillars = [
   {
     title: "Clarity over noise",
     description:
-      "VYRISE was built because too many brands were stuck in random content, trend chasing, and strategies that looked active without actually driving growth.",
+      "Aureliya was built because too many brands were stuck in random content, trend chasing, and strategies that looked active without actually driving growth.",
   },
   {
     title: "Creative that performs",
@@ -103,11 +103,11 @@ export const collaborations = [
 
 export const testimonials = [
   {
-    image: "/content/portfolio-franck-provost.png",
+    image: "/content/portfolio-franck-provost1.png",
     name: "Brand marketing lead",
     role: "Illustrative testimonial pending client approval",
     quote:
-      "VYRISE helped us bring strategy, creative direction, and campaign execution into one cleaner system. The work looked more premium and the entire rollout felt much more coordinated.",
+      "Aureliya helped us bring strategy, creative direction, and campaign execution into one cleaner system. The work looked more premium and the entire rollout felt much more coordinated.",
   },
   {
     image: "/content/portfolio-indian-tea-bar.png",
@@ -121,7 +121,7 @@ export const testimonials = [
     name: "Enterprise collaboration team",
     role: "Illustrative testimonial pending client approval",
     quote:
-      "The process was structured, collaborative, and far easier to manage than coordinating multiple external partners. VYRISE made the communication and delivery feel much more dependable.",
+      "The process was structured, collaborative, and far easier to manage than coordinating multiple external partners. Aureliya made the communication and delivery feel much more dependable.",
   },
 ];
 
@@ -186,7 +186,7 @@ export const services = [
     shortLabel: "Video Production",
     title: "End-to-end video production that gives your brand premium visual authority",
     summary:
-      "From scripts to shoot execution, VYRISE creates high-quality brand videos, ad shoots, reels, podcasts, and YouTube content designed to drive recall and engagement.",
+      "From scripts to shoot execution, Aureliya creates high-quality brand videos, ad shoots, reels, podcasts, and YouTube content designed to drive recall and engagement.",
     excerpt:
       "High-impact video production for promos, campaigns, product launches, podcast setups, and social-first storytelling.",
     deliverables: [
@@ -346,7 +346,7 @@ export const services = [
     shortLabel: "Technology",
     title: "Technology and innovation support for custom tools, applications, and digital systems",
     summary:
-      "VYRISE also supports scalable digital tools, custom application thinking, and modern digital infrastructure that extends beyond content alone.",
+      "Aureliya also supports scalable digital tools, custom application thinking, and modern digital infrastructure that extends beyond content alone.",
     excerpt:
       "Technology-backed solutions for brands that want stronger digital systems, custom experiences, or podcast distribution support.",
     deliverables: [
@@ -396,9 +396,9 @@ export const processSteps = [
 
 export const faqs = [
   {
-    question: "What makes VYRISE different from a typical marketing agency?",
+    question: "What makes Aureliya different from a typical marketing agency?",
     answer:
-      "VYRISE combines strategy, creativity, content, video production, influencer marketing, websites, and performance execution in one place, so brands do not have to coordinate multiple vendors.",
+      "Aureliya combines strategy, creativity, content, video production, influencer marketing, websites, and performance execution in one place, so brands do not have to coordinate multiple vendors.",
   },
   {
     question: "Do you work only with startups?",
@@ -408,12 +408,12 @@ export const faqs = [
   {
     question: "Can you manage both content and performance marketing together?",
     answer:
-      "Yes. That integrated approach is one of the strongest parts of the VYRISE model because it keeps messaging, visuals, and campaigns aligned.",
+      "Yes. That integrated approach is one of the strongest parts of the Aureliya model because it keeps messaging, visuals, and campaigns aligned.",
   },
   {
     question: "Do you support websites and funnels as well?",
     answer:
-      "Yes. VYRISE offers business websites, landing pages, lead-generation systems, and UI/UX-focused digital experiences.",
+      "Yes. Aureliya offers business websites, landing pages, lead-generation systems, and UI/UX-focused digital experiences.",
   },
   {
     question: "Can this website later connect to a real AI chatbot and lead dashboard?",
@@ -421,14 +421,14 @@ export const faqs = [
       "Yes. The current build includes a smaller chatbot shell, Supabase-ready lead storage, and a login/dashboard flow that can be secured and expanded later.",
   },
   {
-    question: "How quickly can VYRISE start after the brief is shared?",
+    question: "How quickly can Aureliya start after the brief is shared?",
     answer:
-      "Timelines depend on scope, but once the brief, goals, and approvals are clear, VYRISE is structured to move faster than fragmented multi-vendor setups.",
+      "Timelines depend on scope, but once the brief, goals, and approvals are clear, Aureliya is structured to move faster than fragmented multi-vendor setups.",
   },
   {
     question: "Can you support branding, content, ads, and websites together under one retainer?",
     answer:
-      "Yes. That combined model is one of the strongest parts of VYRISE, because it keeps strategy, creative quality, campaign execution, and digital experience aligned under one system.",
+      "Yes. That combined model is one of the strongest parts of Aureliya, because it keeps strategy, creative quality, campaign execution, and digital experience aligned under one system.",
   },
 ];
 
@@ -447,7 +447,7 @@ export const aboutPrinciples = [
   {
     title: "Purpose before presence",
     description:
-      "VYRISE focuses on marketing that helps brands grow with purpose, not just look busy online.",
+      "Aureliya focuses on marketing that helps brands grow with purpose, not just look busy online.",
   },
   {
     title: "Smart work, not just hard work",
@@ -469,23 +469,23 @@ export const contactDetails = [
   {
     label: "Business email",
     value: siteConfig.email,
-    hint: "Replace this placeholder with the monitored business email before launch.",
+    hint: "Use this for detailed briefs, proposal requests, and structured project onboarding conversations.",
   },
   {
     label: "Phone / WhatsApp",
     value: siteConfig.phone,
-    hint: "Replace this with the final active sales or support number.",
+    hint: "Best for faster qualification, direct follow-ups, and WhatsApp-first conversations.",
   },
   {
     label: "Location",
     value: siteConfig.location,
-    hint: "The client requested Bangalore positioning in the top ribbon and contact areas.",
+    hint: "Aureliya is positioned from Bangalore while supporting premium brands, founders, and growing businesses beyond the city.",
   },
 ];
 
 export const portfolioProjects = [
   {
-    image: "/content/portfolio-franck-provost.png",
+    image: "/content/portfolio-franck-provost1.png",
     name: "Franck Provost",
     category: "Beauty / Premium salon brand",
     summary:
@@ -531,7 +531,7 @@ export const portfolioProjects = [
     name: "MotherHood",
     category: "Healthcare / wellness",
     summary:
-      "Adds category breadth and trust for audiences evaluating VYRISE across multiple business verticals.",
+      "Adds category breadth and trust for audiences evaluating Aureliya across multiple business verticals.",
   },
 ];
 

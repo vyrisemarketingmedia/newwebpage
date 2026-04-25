@@ -18,10 +18,10 @@ export function SiteFooter() {
         <div className="grid gap-8 lg:grid-cols-[1fr_0.7fr_0.9fr] lg:items-start">
           <div className="max-w-sm">
             <span className="inline-flex rounded-full border border-[#324671] bg-white/[0.06] px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-[#f0b43f]">
-              VYRISE
+              Aureliya
             </span>
             <p className="mt-4 text-[1.1rem] font-semibold leading-8 text-white">
-              Creative marketing media for brands that want sharper positioning and stronger demand.
+              Strategic marketing media for brands that want sharper positioning and stronger demand.
             </p>
             <p className="mt-3 text-sm leading-7 text-white/[0.7]">
               Strategy, content, performance, production, and technology aligned under one premium growth partner.
@@ -91,7 +91,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-6 flex flex-col gap-2 border-t border-white/[0.08] pt-4 text-sm text-white/[0.56] sm:flex-row sm:items-center sm:justify-between">
-          <p>Copyright 2026 VYRISE. All rights reserved.</p>
+          <p>Copyright 2026 Aureliya. All rights reserved.</p>
           <p>Built with Next.js, Tailwind CSS, and Supabase for Vercel deployment.</p>
         </div>
       </Container>

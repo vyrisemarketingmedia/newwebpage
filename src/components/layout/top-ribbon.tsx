@@ -41,8 +41,8 @@ export function TopRibbon({ collapsed = false }: { collapsed?: boolean }) {
           </div>
 
           <div className="hidden items-center gap-2 text-white/[0.6] xl:inline-flex">
-            <Sparkles className="h-3.5 w-3.5 text-[#7a70ff]" />
-            <span>Creative strategy, media, and technology built for brands ready to scale.</span>
+            <Sparkles className="h-3.5 w-3.5 text-[#f2c55f]" />
+            <span>Strategy, creativity, and growth built for ambitious brands.</span>
           </div>
 
           <div className="flex items-center gap-2">

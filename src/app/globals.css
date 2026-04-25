@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f8fc;
-  --foreground: #0a1330;
-  --color-page: #f6f8fc;
-  --color-surface: #edf2fb;
-  --color-ink: #0a1330;
-  --color-muted: #5f6983;
-  --color-border: rgba(99, 115, 154, 0.18);
-  --color-accent: #4a43f2;
-  --color-accent-strong: #3f39da;
-  --color-accent-soft: #7a70ff;
-  --color-soft: #eef0ff;
+  --background: #f7f4ec;
+  --foreground: #07163a;
+  --color-page: #f7f4ec;
+  --color-surface: #f2ede0;
+  --color-ink: #07163a;
+  --color-muted: #5d6274;
+  --color-border: rgba(112, 103, 77, 0.16);
+  --color-accent: #b88617;
+  --color-accent-strong: #8f6510;
+  --color-accent-soft: #f2d48c;
+  --color-soft: #fbf3de;
   --shadow-card: 0 24px 80px rgba(15, 23, 42, 0.08);
 }
 
@@ -34,9 +34,9 @@ body {
 
 body {
   background:
-    radial-gradient(circle at top left, rgba(74, 67, 242, 0.08), transparent 24%),
+    radial-gradient(circle at top left, rgba(184, 134, 23, 0.08), transparent 24%),
     radial-gradient(circle at bottom right, rgba(7, 24, 71, 0.08), transparent 22%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(246, 248, 252, 0.92)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.58), rgba(247, 244, 236, 0.94)),
     var(--color-page);
   color: var(--foreground);
   font-family: var(--font-manrope), sans-serif;
@@ -58,7 +58,7 @@ a {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at 8% 12%, rgba(91, 81, 255, 0.08), transparent 20%),
+    radial-gradient(circle at 8% 12%, rgba(184, 134, 23, 0.08), transparent 20%),
     radial-gradient(circle at 92% 18%, rgba(22, 36, 77, 0.08), transparent 18%);
   z-index: 0;
 }
@@ -78,7 +78,7 @@ a {
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 36px;
   background:
-    radial-gradient(circle at top right, rgba(122, 112, 255, 0.38), transparent 18%),
+    radial-gradient(circle at top right, rgba(233, 189, 88, 0.28), transparent 18%),
     radial-gradient(circle at left center, rgba(255, 255, 255, 0.08), transparent 20%),
     linear-gradient(135deg, #071747 0%, #0b1e5d 50%, #16193d 100%);
   box-shadow: 0 40px 100px rgba(8, 12, 29, 0.24);
@@ -113,7 +113,7 @@ a {
 }
 
 .nav-blur {
-  background: rgba(8, 23, 71, 0.74);
+  background: rgba(7, 22, 58, 0.78);
   backdrop-filter: blur(22px);
 }
 
@@ -166,8 +166,8 @@ a {
 .input-field:focus,
 .dark-input-field:focus {
   outline: none;
-  border-color: rgba(74, 67, 242, 0.42);
-  box-shadow: 0 0 0 4px rgba(74, 67, 242, 0.12);
+  border-color: rgba(184, 134, 23, 0.38);
+  box-shadow: 0 0 0 4px rgba(184, 134, 23, 0.12);
 }
 
 .primary-button {
@@ -176,8 +176,8 @@ a {
   justify-content: center;
   border: none;
   border-radius: 18px;
-  background: linear-gradient(135deg, #4a43f2, #2f57ff);
-  color: white;
+  background: linear-gradient(135deg, #b88617, #f2c55f);
+  color: #07163a;
   padding: 0.9rem 1.45rem;
   font: inherit;
   font-weight: 700;
@@ -186,13 +186,13 @@ a {
     transform 0.2s ease,
     box-shadow 0.2s ease,
     background-color 0.2s ease;
-  box-shadow: 0 20px 60px rgba(79, 70, 229, 0.24);
+  box-shadow: 0 20px 60px rgba(184, 134, 23, 0.24);
 }
 
 .primary-button:hover {
   transform: translateY(-2px);
-  background: linear-gradient(135deg, #433ce1, #2750f8);
-  box-shadow: 0 24px 72px rgba(79, 70, 229, 0.32);
+  background: linear-gradient(135deg, #a87712, #e8bb54);
+  box-shadow: 0 24px 72px rgba(184, 134, 23, 0.32);
 }
 
 @keyframes pageFade {

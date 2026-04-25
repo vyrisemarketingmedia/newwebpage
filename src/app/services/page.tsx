@@ -24,7 +24,7 @@ import { buildMetadata } from "@/lib/metadata";
 export const metadata = buildMetadata({
   title: "Services",
   description:
-    "Explore the VYRISE service stack across strategy, paid media, video, branding, content, influencer marketing, websites, and digital innovation.",
+    "Explore the Aureliya service stack across strategy, paid media, video, branding, content, influencer marketing, websites, and digital innovation.",
   path: "/services",
 });
 
@@ -48,7 +48,7 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="Services"
         title="Integrated service lines built to sharpen positioning, improve demand, and scale execution."
-        description="VYRISE combines strategy, performance, content, production, branding, and digital systems into one premium growth stack designed to move brands faster and more coherently."
+        description="Aureliya combines strategy, performance, content, production, branding, and digital systems into one premium growth stack designed to move brands faster and more coherently."
       />
 
       <section className="section-padding">
@@ -164,7 +164,7 @@ export default function ServicesPage() {
             <SectionHeading
               eyebrow="Delivery flow"
               title="A structured process makes premium work feel more dependable."
-              description="The larger the service mix, the more important alignment becomes. These steps position VYRISE as a clear, organized partner rather than a scattered vendor network."
+              description="The larger the service mix, the more important alignment becomes. These steps position Aureliya as a clear, organized partner rather than a scattered vendor network."
               invert
               align="center"
             />

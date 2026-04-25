@@ -26,15 +26,25 @@ export function SiteHeader({ compact = false }: { compact?: boolean }) {
       <Container>
         <div className={`flex items-center justify-between gap-4 transition-all duration-300 ${compact ? "py-2.5" : "py-3"}`}>
           <Link href="/" className="flex min-w-0 items-center gap-3">
-            <div className="flex shrink-0 items-center rounded-[18px] border border-[#dcd7cb] bg-[linear-gradient(180deg,#ffffff,#f7f4ee)] px-4 py-2 shadow-[0_10px_24px_rgba(12,18,32,0.05)]">
-              <Image
-                src="/brand/logo-wordmark-black.png"
-                alt="VYRISE logo"
-                width={156}
-                height={32}
-                priority
-                className="h-auto w-auto"
-              />
+            <div className="flex shrink-0 items-center gap-3 rounded-[18px] border border-[#dcd7cb] bg-[linear-gradient(180deg,#ffffff,#f7f4ee)] px-3 py-2 shadow-[0_10px_24px_rgba(12,18,32,0.05)] sm:px-3.5">
+              <div className="relative h-[52px] w-[52px] overflow-hidden rounded-[15px] border border-[rgba(184,134,23,0.18)] bg-[#06153a] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] sm:h-[58px] sm:w-[58px]">
+                <Image
+                  src="/content/Aureliya Logo with bg.jpeg"
+                  alt="Aureliya logo"
+                  fill
+                  priority
+                  sizes="58px"
+                  className="object-cover object-[center_10%]"
+                />
+              </div>
+              <div className="hidden min-w-0 sm:block">
+                <p className="text-[1.05rem] font-semibold uppercase tracking-[0.14em] text-[#0d1d46]">
+                  Aureliya
+                </p>
+                <p className="mt-0.5 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-[#8c6a19]">
+                  Marketing Media
+                </p>
+              </div>
             </div>
           </Link>
 
@@ -51,14 +61,14 @@ export function SiteHeader({ compact = false }: { compact?: boolean }) {
                     <Link
                       key={link.href}
                       href={link.href}
-                      className={`group relative py-2 text-[0.98rem] font-semibold tracking-[0.01em] transition ${
+                        className={`group relative py-2 text-[0.98rem] font-semibold tracking-[0.01em] transition ${
                         isActive ? "text-[#13244a]" : "text-[#43506b] hover:text-[#13244a]"
                       }`}
                       aria-current={isActive ? "page" : undefined}
                     >
                       {link.label}
                       <span
-                        className={`absolute inset-x-0 -bottom-0.5 h-px bg-[linear-gradient(90deg,#4a43f2,#2f57ff)] transition duration-300 ${
+                        className={`absolute inset-x-0 -bottom-0.5 h-px bg-[linear-gradient(90deg,#b88617,#f2c55f)] transition duration-300 ${
                           isActive ? "scale-x-100" : "origin-left scale-x-0 group-hover:scale-x-100"
                         }`}
                       />
@@ -77,7 +87,7 @@ export function SiteHeader({ compact = false }: { compact?: boolean }) {
               Login
             </Link>
             <ButtonLink href="/contact" className="rounded-full !px-6 !py-3 gap-2">
-              Work With VYRISE
+              Work With Aureliya
               <ArrowUpRight className="h-4 w-4" />
             </ButtonLink>
           </div>
@@ -132,7 +142,7 @@ export function SiteHeader({ compact = false }: { compact?: boolean }) {
                   Login
                 </Link>
                 <ButtonLink href="/contact" className="w-full justify-center gap-2">
-                  Work With VYRISE
+                  Work With Aureliya
                   <ArrowUpRight className="h-4 w-4" />
                 </ButtonLink>
               </div>

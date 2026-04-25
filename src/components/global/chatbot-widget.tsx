@@ -62,7 +62,7 @@ export function ChatbotWidget() {
                     <Bot className="h-3.5 w-3.5" />
                   </div>
                   <div>
-                    <h3 className="text-[13px] font-semibold">VYRISE Assistant</h3>
+                    <h3 className="text-[13px] font-semibold">Aureliya Assistant</h3>
                     <p className="mt-1 text-[10px] leading-4 text-white/78">
                       Quick help for growth, content, websites, and campaigns.
                     </p>
@@ -186,7 +186,7 @@ export function ChatbotWidget() {
                     Submit
                   </button>
                   <Link
-                    href={buildWhatsAppHref("Hello VYRISE, I would like to connect on WhatsApp.")}
+                    href={buildWhatsAppHref("Hello Aureliya, I would like to connect on WhatsApp.")}
                     target={siteConfig.whatsappNumber ? "_blank" : undefined}
                     rel={siteConfig.whatsappNumber ? "noreferrer" : undefined}
                     className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(121,132,169,0.14)] bg-white text-[var(--color-accent)] transition hover:border-[rgba(74,67,242,0.22)] hover:bg-[var(--color-soft)]"
@@ -206,7 +206,7 @@ export function ChatbotWidget() {
                   <ExternalLink className="h-3 w-3" />
                 </Link>
                 <Link
-                  href={buildWhatsAppHref("Hello VYRISE, I would like to connect on WhatsApp.")}
+                  href={buildWhatsAppHref("Hello Aureliya, I would like to connect on WhatsApp.")}
                   target={siteConfig.whatsappNumber ? "_blank" : undefined}
                   rel={siteConfig.whatsappNumber ? "noreferrer" : undefined}
                   className="inline-flex items-center justify-center gap-1.5 rounded-[12px] border border-[rgba(121,132,169,0.14)] bg-white px-3 py-2 text-[11px] font-semibold text-[#2a334e] transition hover:bg-[var(--color-soft)]"

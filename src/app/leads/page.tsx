@@ -1,4 +1,11 @@
-import { getSupabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
+import Image from "next/image";
+import { redirect } from "next/navigation";
+
+import {
+  getAuthenticatedAdminUser,
+  getSupabaseAdmin,
+  isSupabaseConfigured,
+} from "@/lib/supabase";
 import { Container } from "@/components/ui/container";
 
 async function getLeadData() {
@@ -26,21 +33,54 @@ async function getLeadData() {
 }
 
 export default async function LeadsPage() {
+  const adminUser = await getAuthenticatedAdminUser();
+
+  if (!adminUser) {
+    redirect("/login");
+  }
+
   const data = await getLeadData();
 
   return (
     <section className="section-padding px-3 sm:px-5">
       <Container>
-        <div className="glass-card p-8 sm:p-10">
-          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[var(--color-accent)]">
-            Lead tracker
-          </p>
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-[var(--color-ink)]">
-            Internal lead visibility for the VYRISE team.
-          </h1>
-          <p className="mt-4 max-w-3xl text-base leading-8 text-[var(--color-muted)]">
-            This internal page is designed for lead review after website launch. If Supabase is connected, it shows recent contact, chatbot, and newsletter entries.
-          </p>
+        <div className="grid gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
+          <div className="glass-card p-8 sm:p-10">
+            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[var(--color-accent)]">
+              Lead tracker
+            </p>
+            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-[var(--color-ink)]">
+              Internal lead visibility for the Aureliya team.
+            </h1>
+            <p className="mt-4 max-w-3xl text-base leading-8 text-[var(--color-muted)]">
+              This internal page is designed for lead review after website launch. If Supabase is connected, it shows recent contact, chatbot, and newsletter entries.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[var(--color-muted)]">
+                Signed in as {adminUser.email}
+              </div>
+              <form action="/api/auth/logout" method="post">
+                <button
+                  type="submit"
+                  className="inline-flex items-center justify-center rounded-full border border-[var(--color-border)] bg-white px-4 py-2 text-sm font-semibold text-[var(--color-ink)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(15,23,42,0.08)]"
+                >
+                  Sign out
+                </button>
+              </form>
+            </div>
+          </div>
+          <div className="overflow-hidden rounded-[32px] border border-[rgba(121,132,169,0.15)] bg-white shadow-[0_22px_70px_rgba(15,23,42,0.07)]">
+            <div className="relative h-[280px]">
+              <Image
+                src="/content/leads-dashboard-visual.png"
+                alt="Aureliya leads dashboard visual"
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,22,58,0.05),rgba(7,22,58,0.42))]" />
+            </div>
+          </div>
         </div>
 
         {!data ? (

@@ -38,9 +38,9 @@ import {
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata = buildMetadata({
-  title: "VYRISE | Creative Marketing Media for Modern Brands",
+  title: "Aureliya | Marketing Media for Modern Brands",
   description:
-    "VYRISE Creative Marketing Media helps brands build, scale, and dominate through strategy, content, video production, influencer marketing, paid media, websites, and innovation-led execution.",
+    "Aureliya Marketing Media helps brands grow through strategy, content, video production, influencer marketing, paid media, websites, and innovation-led execution.",
   path: "/",
 });
 
@@ -50,7 +50,7 @@ const organizationSchema = {
   name: siteConfig.legalName,
   url: siteConfig.url,
   description: siteConfig.description,
-  logo: `${siteConfig.url}/brand/logo-wordmark-dark.png`,
+  logo: `${siteConfig.url}/content/Aureliya%20Logo%20with%20bg.jpeg`,
   email: siteConfig.email,
   telephone: siteConfig.phone,
 };
@@ -175,14 +175,14 @@ export default function HomePage() {
             <Reveal>
               <div className="max-w-2xl">
                 <SectionHeading
-                  eyebrow="About VYRISE"
+                  eyebrow="About Aureliya"
                   title="A premium growth partner built to unify strategy, media, branding, and execution."
-                  description="VYRISE helps ambitious brands move with more clarity, stronger creative direction, and better-performing systems across content, campaigns, and digital experiences."
+                  description="Aureliya helps ambitious brands move with more clarity, stronger creative direction, and better-performing systems across content, campaigns, and digital experiences."
                 />
                 <div className="mt-8 grid gap-4">
                   <div className="rounded-[26px] border border-[rgba(121,132,169,0.14)] bg-white p-6 shadow-[0_22px_70px_rgba(15,23,42,0.07)] transition duration-300 hover:-translate-y-1">
                     <p className="text-sm leading-7 text-[var(--color-muted)]">
-                      In a market full of fragmented vendors and disconnected campaigns, VYRISE brings strategy, storytelling, media, and conversion into one coordinated growth system.
+                      In a market full of fragmented vendors and disconnected campaigns, Aureliya brings strategy, storytelling, media, and conversion into one coordinated growth system.
                     </p>
                   </div>
                   <div className="rounded-[26px] border border-[rgba(121,132,169,0.14)] bg-[linear-gradient(135deg,rgba(74,67,242,0.08),rgba(255,255,255,0.9))] p-6 shadow-[0_22px_70px_rgba(15,23,42,0.06)] transition duration-300 hover:-translate-y-1">
@@ -200,7 +200,7 @@ export default function HomePage() {
                   <div className="relative min-h-[260px] lg:min-h-[100%]">
                     <Image
                       src="/content/service-company-branding.png"
-                      alt="VYRISE premium creative direction"
+                      alt="Aureliya premium creative direction"
                       fill
                       sizes="(max-width: 1024px) 100vw, 36vw"
                       className="object-cover transition duration-500 group-hover:scale-[1.03]"
@@ -217,7 +217,7 @@ export default function HomePage() {
                         Built for brands that want premium output without sacrificing speed, clarity, or performance.
                       </h3>
                       <p className="mt-4 text-sm leading-7 text-[var(--color-muted)]">
-                        From founder-led brands to enterprise-facing teams, VYRISE supports the full growth journey with tighter creative systems, cleaner execution, and more confident presentation.
+                        From founder-led brands to enterprise-facing teams, Aureliya supports the full growth journey with tighter creative systems, cleaner execution, and more confident presentation.
                       </p>
                     </div>
                     <div className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)]">
@@ -355,9 +355,9 @@ export default function HomePage() {
         <Container className="relative z-10">
           <Reveal>
             <SectionHeading
-              eyebrow="How VYRISE Works"
+              eyebrow="How Aureliya Works"
               title="A four-step operating system that turns ambition into structured brand growth."
-              description="VYRISE works like an integrated growth partner, aligning the strategy first, then shaping the creative and performance engine needed to scale with confidence."
+              description="Aureliya works like an integrated growth partner, aligning the strategy first, then shaping the creative and performance engine needed to scale with confidence."
               invert
               align="center"
             />
@@ -413,6 +413,18 @@ export default function HomePage() {
                 description="Use this section to remove friction early, create confidence, and make it easier for serious prospects to take the next step."
               />
             </div>
+            <div className="mt-6 overflow-hidden rounded-[28px] border border-[rgba(121,132,169,0.15)] bg-white shadow-[0_18px_56px_rgba(15,23,42,0.06)]">
+              <div className="relative h-[220px]">
+                <Image
+                  src="/content/faq-trust-visual.png"
+                  alt="Aureliya trust-building visual"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 32vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,22,58,0.04),rgba(7,22,58,0.4))]" />
+              </div>
+            </div>
             <div className="mt-6 rounded-[28px] bg-[linear-gradient(135deg,#17264a,#0d1633)] p-6 text-white shadow-[0_26px_76px_rgba(15,23,42,0.15)]">
               <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.08] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/[0.74]">
                 <MessagesSquare className="h-3.5 w-3.5" />
@@ -448,12 +460,12 @@ export default function HomePage() {
               <SectionHeading
                 eyebrow="Contact"
                 title="Start the conversation with a clearer brief and faster qualification."
-                description="Whether you need strategy, content, campaigns, production, funnels, or full-spectrum execution, VYRISE is structured to move quickly once the brief is clear."
+                description="Whether you need strategy, content, campaigns, production, funnels, or full-spectrum execution, Aureliya is structured to move quickly once the brief is clear."
               />
             </div>
             <div className="mt-6 grid gap-3">
               <div className="rounded-[22px] border border-[rgba(121,132,169,0.15)] bg-white p-4 text-sm leading-7 text-[var(--color-muted)] shadow-[0_14px_42px_rgba(15,23,42,0.05)]">
-                Share the business goal, market context, and the kind of support you need. The VYRISE team can then shape the right mix of strategy, creative, media, and delivery.
+                Share the business goal, market context, and the kind of support you need. The Aureliya team can then shape the right mix of strategy, creative, media, and delivery.
               </div>
               <div className="rounded-[22px] border border-[rgba(121,132,169,0.15)] bg-[linear-gradient(135deg,rgba(74,67,242,0.06),rgba(255,255,255,0.94))] p-4 text-sm leading-7 text-[var(--color-muted)] shadow-[0_14px_42px_rgba(15,23,42,0.05)]">
                 For faster conversations, use the floating assistant or direct WhatsApp route. For formal enquiries, send a full brief through the contact form.

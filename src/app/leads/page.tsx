@@ -7,6 +7,41 @@ import {
   isSupabaseConfigured,
 } from "@/lib/supabase";
 import { Container } from "@/components/ui/container";
+import { LogoutButton } from "@/components/leads/logout-button";
+
+type ContactLead = {
+  id: string;
+  full_name: string;
+  company_name: string | null;
+  email: string;
+  phone: string | null;
+  subject: string | null;
+  message: string;
+  created_at: string;
+};
+
+type ChatbotLead = {
+  id: string;
+  name: string;
+  company: string | null;
+  email: string;
+  phone: string | null;
+  requirement: string;
+  created_at: string;
+};
+
+type NewsletterLead = {
+  id: string;
+  email: string;
+  created_at: string;
+};
+
+function formatLeadDate(value: string) {
+  return new Intl.DateTimeFormat("en-IN", {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(new Date(value));
+}
 
 async function getLeadData() {
   if (!isSupabaseConfigured()) {
@@ -59,14 +94,7 @@ export default async function LeadsPage() {
               <div className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[var(--color-muted)]">
                 Signed in as {adminUser.email}
               </div>
-              <form action="/api/auth/logout" method="post">
-                <button
-                  type="submit"
-                  className="inline-flex items-center justify-center rounded-full border border-[var(--color-border)] bg-white px-4 py-2 text-sm font-semibold text-[var(--color-ink)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(15,23,42,0.08)]"
-                >
-                  Sign out
-                </button>
-              </form>
+              <LogoutButton />
             </div>
           </div>
           <div className="overflow-hidden rounded-[32px] border border-[rgba(121,132,169,0.15)] bg-white shadow-[0_22px_70px_rgba(15,23,42,0.07)]">
@@ -88,52 +116,131 @@ export default async function LeadsPage() {
             Supabase is not configured yet. Add the production environment variables to populate this dashboard with live leads.
           </div>
         ) : (
-          <div className="mt-8 grid gap-6 xl:grid-cols-3">
-            <div className="glass-card p-6">
-              <h2 className="text-xl font-semibold text-[var(--color-ink)]">Contact leads</h2>
-              <div className="mt-5 grid gap-4">
-                {data.contact.length ? (
-                  data.contact.map((lead: { id: string; full_name: string; email: string; subject: string | null }) => (
-                    <div key={lead.id} className="rounded-2xl bg-[var(--color-surface)] p-4">
-                      <p className="font-semibold text-[var(--color-ink)]">{lead.full_name}</p>
-                      <p className="mt-1 text-sm text-[var(--color-muted)]">{lead.email}</p>
-                      <p className="mt-2 text-sm text-[var(--color-muted)]">{lead.subject || "General inquiry"}</p>
-                    </div>
-                  ))
-                ) : (
-                  <p className="text-sm text-[var(--color-muted)]">No contact leads yet.</p>
-                )}
+          <div className="mt-8 grid gap-6">
+            <div className="glass-card overflow-hidden p-0">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)] px-6 py-5">
+                <div>
+                  <h2 className="text-xl font-semibold text-[var(--color-ink)]">Contact leads</h2>
+                  <p className="mt-1 text-sm text-[var(--color-muted)]">
+                    Full enquiries submitted from the contact page.
+                  </p>
+                </div>
+                <div className="rounded-full bg-[var(--color-surface)] px-3 py-1 text-sm font-medium text-[var(--color-muted)]">
+                  {data.contact.length} entries
+                </div>
               </div>
+              {data.contact.length ? (
+                <div className="overflow-x-auto">
+                  <table className="min-w-full border-separate border-spacing-0 text-left">
+                    <thead className="bg-[var(--color-surface)]">
+                      <tr className="text-xs uppercase tracking-[0.18em] text-[var(--color-muted)]">
+                        <th className="px-5 py-4 font-semibold">Date</th>
+                        <th className="px-5 py-4 font-semibold">Name</th>
+                        <th className="px-5 py-4 font-semibold">Company</th>
+                        <th className="px-5 py-4 font-semibold">Email</th>
+                        <th className="px-5 py-4 font-semibold">Phone</th>
+                        <th className="px-5 py-4 font-semibold">Subject</th>
+                        <th className="px-5 py-4 font-semibold">Message</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {data.contact.map((lead: ContactLead) => (
+                        <tr key={lead.id} className="align-top text-sm text-[var(--color-ink)] odd:bg-white even:bg-[rgba(247,244,238,0.55)]">
+                          <td className="px-5 py-4 text-[var(--color-muted)]">{formatLeadDate(lead.created_at)}</td>
+                          <td className="px-5 py-4 font-medium">{lead.full_name}</td>
+                          <td className="px-5 py-4 text-[var(--color-muted)]">{lead.company_name || "-"}</td>
+                          <td className="px-5 py-4 text-[var(--color-muted)]">{lead.email}</td>
+                          <td className="px-5 py-4 text-[var(--color-muted)]">{lead.phone || "-"}</td>
+                          <td className="px-5 py-4 text-[var(--color-muted)]">{lead.subject || "General inquiry"}</td>
+                          <td className="max-w-[26rem] px-5 py-4 leading-7 text-[var(--color-muted)]">{lead.message}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <p className="px-6 py-5 text-sm text-[var(--color-muted)]">No contact leads yet.</p>
+              )}
             </div>
 
-            <div className="glass-card p-6">
-              <h2 className="text-xl font-semibold text-[var(--color-ink)]">Chatbot leads</h2>
-              <div className="mt-5 grid gap-4">
+            <div className="grid gap-6 xl:grid-cols-[1.3fr_0.7fr]">
+              <div className="glass-card overflow-hidden p-0">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)] px-6 py-5">
+                  <div>
+                    <h2 className="text-xl font-semibold text-[var(--color-ink)]">Chatbot leads</h2>
+                    <p className="mt-1 text-sm text-[var(--color-muted)]">
+                      Quick conversations captured through the site assistant.
+                    </p>
+                  </div>
+                  <div className="rounded-full bg-[var(--color-surface)] px-3 py-1 text-sm font-medium text-[var(--color-muted)]">
+                    {data.chatbot.length} entries
+                  </div>
+                </div>
                 {data.chatbot.length ? (
-                  data.chatbot.map((lead: { id: string; name: string; email: string; requirement: string }) => (
-                    <div key={lead.id} className="rounded-2xl bg-[var(--color-surface)] p-4">
-                      <p className="font-semibold text-[var(--color-ink)]">{lead.name}</p>
-                      <p className="mt-1 text-sm text-[var(--color-muted)]">{lead.email}</p>
-                      <p className="mt-2 text-sm text-[var(--color-muted)]">{lead.requirement}</p>
-                    </div>
-                  ))
+                  <div className="overflow-x-auto">
+                    <table className="min-w-full border-separate border-spacing-0 text-left">
+                      <thead className="bg-[var(--color-surface)]">
+                        <tr className="text-xs uppercase tracking-[0.18em] text-[var(--color-muted)]">
+                          <th className="px-5 py-4 font-semibold">Date</th>
+                          <th className="px-5 py-4 font-semibold">Name</th>
+                          <th className="px-5 py-4 font-semibold">Company</th>
+                          <th className="px-5 py-4 font-semibold">Email</th>
+                          <th className="px-5 py-4 font-semibold">Phone</th>
+                          <th className="px-5 py-4 font-semibold">Requirement</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {data.chatbot.map((lead: ChatbotLead) => (
+                          <tr key={lead.id} className="align-top text-sm text-[var(--color-ink)] odd:bg-white even:bg-[rgba(247,244,238,0.55)]">
+                            <td className="px-5 py-4 text-[var(--color-muted)]">{formatLeadDate(lead.created_at)}</td>
+                            <td className="px-5 py-4 font-medium">{lead.name}</td>
+                            <td className="px-5 py-4 text-[var(--color-muted)]">{lead.company || "-"}</td>
+                            <td className="px-5 py-4 text-[var(--color-muted)]">{lead.email}</td>
+                            <td className="px-5 py-4 text-[var(--color-muted)]">{lead.phone || "-"}</td>
+                            <td className="max-w-[22rem] px-5 py-4 leading-7 text-[var(--color-muted)]">{lead.requirement}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 ) : (
-                  <p className="text-sm text-[var(--color-muted)]">No chatbot leads yet.</p>
+                  <p className="px-6 py-5 text-sm text-[var(--color-muted)]">No chatbot leads yet.</p>
                 )}
               </div>
-            </div>
 
-            <div className="glass-card p-6">
-              <h2 className="text-xl font-semibold text-[var(--color-ink)]">Newsletter</h2>
-              <div className="mt-5 grid gap-4">
+              <div className="glass-card overflow-hidden p-0">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)] px-6 py-5">
+                  <div>
+                    <h2 className="text-xl font-semibold text-[var(--color-ink)]">Newsletter</h2>
+                    <p className="mt-1 text-sm text-[var(--color-muted)]">
+                      Subscribers collected from footer and CTA forms.
+                    </p>
+                  </div>
+                  <div className="rounded-full bg-[var(--color-surface)] px-3 py-1 text-sm font-medium text-[var(--color-muted)]">
+                    {data.newsletter.length} entries
+                  </div>
+                </div>
                 {data.newsletter.length ? (
-                  data.newsletter.map((lead: { id: string; email: string }) => (
-                    <div key={lead.id} className="rounded-2xl bg-[var(--color-surface)] p-4">
-                      <p className="font-semibold text-[var(--color-ink)]">{lead.email}</p>
-                    </div>
-                  ))
+                  <div className="overflow-x-auto">
+                    <table className="min-w-full border-separate border-spacing-0 text-left">
+                      <thead className="bg-[var(--color-surface)]">
+                        <tr className="text-xs uppercase tracking-[0.18em] text-[var(--color-muted)]">
+                          <th className="px-5 py-4 font-semibold">Date</th>
+                          <th className="px-5 py-4 font-semibold">Email</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {data.newsletter.map((lead: NewsletterLead) => (
+                          <tr key={lead.id} className="align-top text-sm text-[var(--color-ink)] odd:bg-white even:bg-[rgba(247,244,238,0.55)]">
+                            <td className="px-5 py-4 text-[var(--color-muted)]">{formatLeadDate(lead.created_at)}</td>
+                            <td className="px-5 py-4 font-medium">{lead.email}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 ) : (
-                  <p className="text-sm text-[var(--color-muted)]">No newsletter subscribers yet.</p>
+                  <p className="px-6 py-5 text-sm text-[var(--color-muted)]">No newsletter subscribers yet.</p>
                 )}
               </div>
             </div>

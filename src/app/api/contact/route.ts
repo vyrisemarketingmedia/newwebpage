@@ -21,6 +21,12 @@ export async function POST(request: Request) {
     const { error } = await supabase.from("contact_leads").insert(payload);
 
     if (error) {
+      if (error.message.includes("Could not find the table")) {
+        throw new Error(
+          "Supabase tables are not created yet. Run the SQL from supabase/schema.sql in your Supabase SQL editor, then try again.",
+        );
+      }
+
       throw new Error(error.message);
     }
 
